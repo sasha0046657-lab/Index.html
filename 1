@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Business Store</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background-color: var(--tg-theme-bg-color); color: var(--tg-theme-text-color); text-align: center; padding: 20px; }
+        .product-card { border: 1px solid #ccc; border-radius: 12px; padding: 15px; margin-bottom: 20px; background: var(--tg-theme-secondary-bg-color); }
+        button { background: #0088cc; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🌟 Premium AI Guides</h1>
+    <div class="product-card">
+        <h3>Гайд: Как заработать на ИИ</h3>
+        <p>Цена: 50 Stars</p>
+        <button onclick="pay(50, 'Guide_AI')">Купить сейчас</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function pay(price, productId) {
+            // Метод для вызова платежа внутри Mini App
+            tg.sendData(JSON.stringify({
+                action: 'payment',
+                amount: price,
+                id: productId
+            }));
+            tg.close();
+        }
+    </script>
+</body>
+</html>
